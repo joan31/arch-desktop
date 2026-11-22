@@ -179,7 +179,7 @@ pacman -S --needed aurorae bluedevil breeze breeze-cursors breeze-gtk breeze-ply
 
 ```bash
 pacman -S --needed code kcalc dolphin kdegraphics-thumbnailers ffmpegthumbs ark kwallet konsole \
-  partitionmanager gwenview okular kdeconnect vlc{,-plugins-all}
+  partitionmanager gwenview okular kdeconnect vlc{,-plugins-{base,extra}}
 ```
 
 > **code**: open-source build of Visual Studio Code  
@@ -194,7 +194,7 @@ pacman -S --needed code kcalc dolphin kdegraphics-thumbnailers ffmpegthumbs ark 
 > **gwenview**: image viewer  
 > **okular**: document and PDF viewer  
 > **kdeconnect**: integration and communication with smartphones  
-> **vlc / vlc-plugins-all**: multimedia player and complete plugin set
+> **vlc / vlc-plugins-base / vlc-plugins-extra**: multimedia player with essential plugins, FFmpeg codecs, hardware acceleration (VA-API), H.264/AVC and H.265/HEVC encoders
 
 ### 📦 Optional Apps
 
