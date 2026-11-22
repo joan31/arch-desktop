@@ -34,12 +34,12 @@ We will cover **common setup steps**, then branch into two chapters: **Plasma Mi
 
 ### 🎮 Drivers & Graphics
 ```bash
-pacman -S --needed mesa {,lib32-}vulkan-radeon xorg-{xwayland,xrandr}
+pacman -S --needed {,lib32-}{mesa,vulkan-radeon} xorg-{xwayland,xrandr}
 ```
 
-> **mesa**: OpenGL drivers  
-> **vulkan-radeon / lib32-vulkan-radeon**: Vulkan drivers for AMD GPUs (32-bit for gaming)  
-> **xorg-xwayland**: Run X11 apps inside Wayland  
+> **mesa / lib32-mesa**: OpenGL drivers for AMD GPUs (32-bit support for gaming)
+> **vulkan-radeon / lib32-vulkan-radeon**: Vulkan RADV drivers for AMD GPUs (32-bit support for gaming)
+> **xorg-xwayland**: Run X11 apps inside Wayland
 > **xorg-xrandr**: Multi-monitor setup
 
 ### 🔊 Audio System
@@ -223,7 +223,7 @@ systemctl enable plasmalogin.service
 ### 🖼️ Hyprland Environment
 ```bash
 pacman -S --needed hyprland awww waybar rofi mako hypridle hyprlock wl-clipboard cliphist \
-  grim slurp swappy qt{5,6}{ct,-wayland} xdg-{desktop-portal-{gtk,hyprland}}
+  grim slurp swappy qt{5,6}ct qt5-wayland xdg-{desktop-portal-{gtk,hyprland}}
 ```
 
 > **hyprland**: window manager (Wayland)  
@@ -235,7 +235,8 @@ pacman -S --needed hyprland awww waybar rofi mako hypridle hyprlock wl-clipboard
 > **hyprlock**: screen lock  
 > **wl-clipboard / cliphist**: clipboard tools  
 > **grim / slurp / swappy**: screenshot utilities  
-> **qt5ct / qt6ct**: Qt theming control  
+> **qt5ct / qt6ct**: Qt 5/6 appearance configuration (themes, fonts, icons)
+> **qt5-wayland**: Native Wayland platform plugin for Qt 5 applications (Qt 6 Wayland support is included in qt6-base)
 > **xdg-desktop-portal-gtk / xdg-desktop-portal-hyprland**: XDG portals (GTK needed for file-picker)
 
 ### 📦 Core Apps
