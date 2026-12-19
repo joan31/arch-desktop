@@ -26,13 +26,15 @@ We will cover **common setup steps**, then branch into two chapters: **Plasma Mi
   - [📦 Core Apps](#-core-apps-1)
   - [🔊 Audio & Bluetooth Extras](#-audio--bluetooth-extras)
   - [🎨 Theming & Keyring](#-theming--keyring)
-- [📦 AUR & User Apps](#-aur--user-apps)
+- [👤 Create User](#-create-user)
+- [📦 AUR & User Apps (as regular user)](#-aur--user-apps-as-regular-user)
 
 ---
 
 ## ⚙️ Common Setup (DE/WM Independent)
 
 ### 🎮 Drivers & Graphics
+
 ```bash
 pacman -S --needed {,lib32-}{mesa,vulkan-radeon} xorg-{xwayland,xrandr}
 ```
@@ -43,6 +45,7 @@ pacman -S --needed {,lib32-}{mesa,vulkan-radeon} xorg-{xwayland,xrandr}
 > **xorg-xrandr**: Multi-monitor setup
 
 ### 🔊 Audio System
+
 ```bash
 pacman -S --needed pipewire pipewire-{pulse,jack} wireplumber
 ```
@@ -53,6 +56,7 @@ pacman -S --needed pipewire pipewire-{pulse,jack} wireplumber
 > **wireplumber**: Session manager for PipeWire
 
 ### 🛠️ Shell, Tools & Utilities
+
 ```bash
 pacman -S --needed zsh git fastfetch htop btop eza bat less tree colordiff man-db \
   lf bc lm_sensors 7zip fwupd xdg-user-dirs
@@ -73,21 +77,8 @@ pacman -S --needed zsh git fastfetch htop btop eza bat less tree colordiff man-d
 > **fwupd**: firmware updater  
 > **xdg-user-dirs**: user directories
 
-### 🌐 Web, Office & Notifications
-```bash
-pacman -S --needed firefox libnotify libreoffice-fresh{,-fr} hunspell-{fr-comprehensive,es_es,en_us} \
-  gimp keepassxc discord
-```
-
-> **Firefox**: web browser  
-> **libnotify**: Firefox notifications support  
-> **LibreOffice Fresh**: office suite (optional french interface language)  
-> **hunspell-xxx**: spell-check dictionaries (French, Spanish, English)  
-> **GIMP**: image editor  
-> **KeePassXC**: password manager  
-> **Discord**: voice and text chat
-
 ### 🔤 Fonts
+
 ```bash
 pacman -S --needed ttf-{dejavu,liberation,nerd-fonts-symbols} noto-fonts{,-{emoji,cjk,extra}}
 ```
@@ -96,7 +87,24 @@ pacman -S --needed ttf-{dejavu,liberation,nerd-fonts-symbols} noto-fonts{,-{emoj
 > **Noto Fonts**: large Unicode coverage (emoji, CJK, extra scripts)  
 > **Nerd Fonts Symbols**: icons for terminal (powerline, dev, etc.)
 
+### 🌐 Web, Office & Notifications
+
+```bash
+pacman -S --needed firefox{,-i18n-fr} libnotify libreoffice-fresh{,-fr} hunspell-{fr-comprehensive,es_es,en_us} \
+  gimp keepassxc discord
+```
+
+> **Firefox**: web browser  
+> **firefox-i18n-fr**: Firefox french interface language  
+> **libnotify**: Firefox notifications support  
+> **LibreOffice Fresh**: office suite (optional french interface language)  
+> **hunspell-xxx**: spell-check dictionaries (French, Spanish, English)  
+> **GIMP**: image editor  
+> **KeePassXC**: password manager  
+> **Discord**: voice and text chat
+
 ### 🕹️ Gaming
+
 ```bash
 pacman -S --needed steam {,lib32-}{gamemode,mangohud} gamescope
 ```
@@ -179,7 +187,8 @@ pacman -S --needed aurorae bluedevil breeze breeze-cursors breeze-gtk breeze-ply
 
 ```bash
 pacman -S --needed code kcalc dolphin kdegraphics-thumbnailers ffmpegthumbs ark kwallet konsole \
-  partitionmanager gwenview okular kdeconnect vlc{,-plugins-{base,extra}}
+  partitionmanager gwenview okular kdeconnect vlc{,-plugins-{base,extra}} \
+  tesseract-data-{fra,eng,spa}
 ```
 
 > **code**: open-source build of Visual Studio Code  
@@ -194,7 +203,8 @@ pacman -S --needed code kcalc dolphin kdegraphics-thumbnailers ffmpegthumbs ark 
 > **gwenview**: image viewer  
 > **okular**: document and PDF viewer  
 > **kdeconnect**: integration and communication with smartphones  
-> **vlc / vlc-plugins-base / vlc-plugins-extra**: multimedia player with essential plugins, FFmpeg codecs, hardware acceleration (VA-API), H.264/AVC and H.265/HEVC encoders
+> **vlc / vlc-plugins-base / vlc-plugins-extra**: multimedia player with essential plugins, FFmpeg codecs, hardware acceleration (VA-API), H.264/AVC and H.265/HEVC encoders  
+> **tesseract-data-fra / tesseract-data-eng / tesseract-data-spa**: French, English and Spanish language data for the Tesseract OCR engine, enabling text recognition and extraction from images and scanned documents
 
 ### 📦 Optional Apps
 
@@ -221,6 +231,7 @@ systemctl enable plasmalogin.service
 ## 🌌 Hyprland Setup
 
 ### 🖼️ Hyprland Environment
+
 ```bash
 pacman -S --needed hyprland awww waybar rofi mako hypridle hyprlock wl-clipboard cliphist \
   grim slurp swappy qt{5,6}ct qt5-wayland xdg-{desktop-portal-{gtk,hyprland}}
@@ -240,6 +251,7 @@ pacman -S --needed hyprland awww waybar rofi mako hypridle hyprlock wl-clipboard
 > **xdg-desktop-portal-gtk / xdg-desktop-portal-hyprland**: XDG portals (GTK needed for file-picker)
 
 ### 📦 Core Apps
+
 ```bash
 pacman -S --needed foot thunar imv mpv mpv-mpris playerctl
 ```
@@ -252,6 +264,7 @@ pacman -S --needed foot thunar imv mpv mpv-mpris playerctl
 > **playerctl**: media player controller
 
 ### 🔊 Audio & Bluetooth Extras
+
 ```bash
 pacman -S --needed pulsemixer bluez-utils cava
 ```
@@ -261,6 +274,7 @@ pacman -S --needed pulsemixer bluez-utils cava
 > **cava**: audio visualizer
 
 ### 🎨 Theming & Keyring
+
 ```bash
 pacman -S --needed gnome-keyring gnome-themes-extra gtk-engine-murrine xsettingsd
 ```
@@ -272,9 +286,52 @@ pacman -S --needed gnome-keyring gnome-themes-extra gtk-engine-murrine xsettings
 
 ---
 
-## 📦 AUR & User Apps
+## 👤 Create User
+
+### 🔹 Create a regular user
+
+```bash
+useradd -m -G wheel,gamemode,games -c 'Joan' -s /bin/zsh joan
+passwd joan
+```
+
+> **wheel**: administrative privileges through sudo, when enabled in sudoers  
+> **gamemode**: access to GameMode performance optimizations  
+> **games**: access to resources restricted to the games group
+
+### 🔹 Optional supplementary groups
+
+Depending on the installed packages and intended usage, additional group memberships may be required.
+
+**🎛️ Professional Audio / Low-latency Audio**
+
+```bash
+pacman -S --needed realtime-privileges
+usermod -aG realtime joan
+```
+
+> **realtime**: grants real-time scheduling and memory locking privileges through PAM resource limits, useful for low-latency audio processing with PipeWire, JACK and DAWs.
+
+**🖥️ Virtualization (QEMU/KVM & libvirt)**
+
+```bash
+usermod -aG libvirt joan
+```
+
+> **libvirt**: allows authorized users to manage system-wide virtual machines through libvirt, using tools such as virt-manager and virsh.
+
+These optional groups are created by their respective packages and must exist before adding the user to them.
+
+Group membership changes require a new login session to take effect.
+
+---
+
+## 📦 AUR & User Apps (as regular user)
+
+All commands in this section must be executed as a regular user, not as root.
 
 ### 🛠️ Install AUR Helper (yay)
+
 ```bash
 git clone https://aur.archlinux.org/yay.git
 cd yay
@@ -284,21 +341,21 @@ rm -rf yay
 ```
 
 ### 🔄 Update
+
 ```bash
 yay
 ```
 
 ### 🎉 Install User Applications
+
 ```bash
-yay -S arch-update ventoy-bin proton-ge-custom-bin xpadneo-dkms-git kdrive-bin rtl8761b-firmware
+yay -S arch-update ventoy-bin proton-ge-custom-bin kdrive-bin
 ```
 
 > **arch-update**: Arch Linux update notifier  
 > **ventoy-bin**: bootable USB creation tool  
 > **proton-ge-custom-bin**: custom Proton build for gaming  
-> **xpadneo-dkms-git**: Xbox controller driver  
-> **kdrive-bin**: Infomaniak kDrive client  
-> **rtl8761b-firmware**: TP-Link UB500 USB Bluetooth Adapter old firmware with better stability
+> **kdrive-bin**: Infomaniak kDrive client
 
 ---
 
