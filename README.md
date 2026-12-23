@@ -20,6 +20,7 @@ We will cover **common setup steps**, then branch into two chapters: **Plasma Mi
   - [🖼️ Plasma Desktop](#️-plasma-desktop)
   - [📦 Core Apps](#-core-apps)
   - [📦 Optional Apps](#-optional-apps)
+  - [🌡️ Intel Thermal Management (Optional)](#️-intel-thermal-management-optional)
   - [🪟 Enable Display Manager (Plasma Login Manager)](#-enable-display-manager-plasma-login-manager)
 - [🌌 Hyprland Setup](#-hyprland-setup)
   - [🖼️ Hyprland Environment](#️-hyprland-environment)
