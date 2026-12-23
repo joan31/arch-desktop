@@ -209,14 +209,32 @@ pacman -S --needed code kcalc dolphin kdegraphics-thumbnailers ffmpegthumbs ark 
 ### 📦 Optional Apps
 
 ```bash
-pacman -S --needed featherpad kup bup rsync power-profiles-daemon
+pacman -S --needed featherpad kup bup rsync merkuro marble power-profiles-daemon
 ```
 
 > **featherpad**: Lightweight Qt-based text editor offering a simple, Notepad-like interface. Supports tabs, syntax highlighting, and search/replace while remaining fast and minimal. Integrates well with KDE Plasma through Qt theming.  
 > **kup**: KDE backup scheduler and frontend integrated with Plasma. It supports automatic backups of user data to another disk or storage location, with two backup modes.  
 > **bup**: Kup dependency for versioned and incremental backups, allowing recovery of previous file versions.  
 > **rsync**: Kup dependency for synchronized backups, maintaining a copy of files at the backup destination.  
+> **merkuro**: Modern KDE personal information management suite based on Qt and Kirigami, providing calendar, task and contact management through Akonadi, with CalDAV and CardDAV synchronization support.  
+> **marble**: KDE virtual globe and world atlas with OpenStreetMap integration, geographical search, route planning and offline map support.  
 > **power-profiles-daemon**: Power profile management for laptops, integrated with Plasma PowerDevil (Performance / Balanced / Power Save).
+
+### 🌡️ Intel Thermal Management (Optional)
+
+```bash
+pacman -S --needed thermald
+```
+
+> **thermald**: Thermal management daemon designed for supported Intel platforms. Dynamically manages thermal limits to prevent overheating and maintain system stability. Particularly useful for laptops.
+
+- Enable and start the thermal management service:
+
+```bash
+systemctl enable --now thermald.service
+```
+
+> **Note:** This step is intended for supported Intel platforms and is generally unnecessary on AMD systems.
 
 ### 🪟 Enable Display Manager (Plasma Login Manager)
 
